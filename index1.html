@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body bgcolor="beige">
+    <form id="LoginForm">
+        <label for="User1">Username: </label>
+        <input type="text" placeholder="Username" id="User1" required>
+        <br><br>
+        <label for="Pass1">Password: </label>
+        <input type="password" placeholder="Password" id="Pass1" required>
+        <br><br>
+        <input type="submit" value="Login" id="Login_btn">
+        <p id="attempts1"></p>
+    </form>
+
+    <script>
+        let attempts = 0;
+        const maxAttempts = 3;
+
+        const LoginForm = document.getElementById('LoginForm');
+        const Login_btn = document.getElementById('Login_btn');
+        const userInput = document.getElementById('User1');
+        const passInput = document.getElementById('Pass1');
+
+        const validUser = "admin";
+        const validPass = "admin";
+
+        LoginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (attempts >= maxAttempts) {
+                document.getElementById('attempts1').innerHTML = "Too many failed attempts.  Login is disabled.";
+                return;
+            }
+
+            const User = userInput.value;
+            const Pass = passInput.value;
+
+            if (User === validUser && Pass === validPass) {
+                document.getElementById('attempts1').innerHTML ="Login successful!";
+                attempts = 0;
+            } else {
+                attempts++;
+                const remaining = maxAttempts - attempts;
+
+                if (attempts >= maxAttempts) {
+                    Login_btn.disabled = true;
+                    userInput.disabled = true;
+                    passInput.disabled = true;
+                    Login_btn.classList.add('disabled');
+                     document.getElementById('attempts1').innerHTML ="Login Disabled! " + "<br>" + "Attempts left: " + remaining;
+                } else {
+                    document.getElementById('attempts1').innerHTML = " Invalid credential" + "<br>" + "Attempts left: " + remaining;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
